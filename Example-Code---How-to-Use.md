@@ -53,11 +53,12 @@ _Values 9 through 15 are reserved_ \
 _Source: https://support.umbrella.com/hc/en-us/articles/232254248-Common-DNS-return-codes-for-any-DNS-service-and-Umbrella-_
 
 # Secondary Purpose: SRV Record lookups
-Should the user need to, the function `struct DNS_Response Ping::SRV_Lookup(char* url)` can return the "backend" domain information of the Minecraft server that is provided in an SRV request: \
-`DNS_Response dnsr = p.SRV_Lookup("my.server.org");
-printf("Server: %s", dnsr.url);` \
+Should the user need to, the function `Ping::SRV_Lookup(char* url, struct DNS_Response* dnsr)` can return the "backend" domain information of the Minecraft server that is provided in an SRV request, through the struct pointer `dnsr`: \
+``DNS_Response dnsr; 
+p.SRV_Lookup("my.server.org", &dnsr); 
+printf("Server: %s", dnsr.url);`` \
 As of Version 1.0, a pre-existing Ping object must be used to call `SRV_Lookup()`, but the call does not change any internal values of the Ping object. \
-`DNS_Response` is a struct that contains 3 children: `char* url`, `DNS_ERROR dns_error`, `signed short port`. `url` is the "backend" domain received by the SRV record, `dns_error` is the error code produced by the DNS server, and `port` is the relayed port of the backend server. 90% of the time the backend port is the same number as the frontend port ie 25565, but in the case the port needs to be redirected, this struct relays this information. 
+`DNS_Response` is a struct that contains 3 children: `char* url`, `DNS_ERROR dns_error`, `unsigned short port`. `url` is the "backend" domain received by the SRV record, `dns_error` is the error code produced by the DNS server, and `port` is the relayed port of the backend server. 90% of the time the backend port is the same number as the frontend port ie 25565, but in the case the port needs to be redirected, this struct relays this information. 
 
 ## Supplementary Information
 There are supplementary values and defines that aren't necessarily important nor likely to be used, but are necessarily important to be aware of their existence: 
