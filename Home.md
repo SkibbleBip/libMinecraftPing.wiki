@@ -1,5 +1,5 @@
 # About
-libMinecraftPing is an attempt at a lightweight, fast, and minimalist C/C++ library that can be used in projects that require querying and checking the statuses of Minecraft Java Edition servers. The library supports both simple IP servers and public servers that are protected behind DDOS and security services that use SRV records to relay hostname information. The library is able to obtain the online status, Server List Ping JSON response, and ping-pong duration. The library implements fine-tuned `malloc()` calls to minimize memory usage by the program. The library uses the various socket libraries implemented by the Windows and *nix Operating Systems. 
+libMinecraftPing is an attempt at a lightweight, fast, and minimalist C/C++ library that can be used in projects that require querying and checking the statuses of Minecraft Java Edition servers. The library supports both simple IP servers and public servers that are protected behind DDOS and security services that use SRV records to relay hostname information. The library is able to obtain the online status, Server List Ping JSON response, and ping-pong duration. The library uses the various socket libraries implemented by the Windows and *nix Operating Systems. 
 
 
 ### GPL-3.0 Info
